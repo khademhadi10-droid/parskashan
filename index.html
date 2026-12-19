@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آژانس مسافرتی پارس کاشان | بلیط پرواز و رزرو هتل</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0f172a; --navy2:#1e293b;
+    --teal:#0e7490;  --teal2:#155e75;
+    --gold:#f59e0b;  --bg:#f1f5f9;
+    --text:#334155;  --muted:#64748b;
+  }
+  body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  html{scroll-behavior:smooth}
+
+  /* ───── منو ───── */
+  nav{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--gold)}
+  nav ul{display:flex;list-style:none;gap:26px}
+  nav a{color:#e2e8f0;text-decoration:none;font-size:15px;transition:.2s}
+  nav a:hover{color:var(--gold)}
+  @media(max-width:700px){nav ul{gap:14px} nav a{font-size:13px}}
+
+  /* ───── هدر ───── */
+  .hero{background:linear-gradient(135deg,var(--navy) 20%,var(--teal2));color:#fff;text-align:center;padding:90px 5% 110px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;bottom:-2px;right:0;left:0;height:60px;background:var(--bg);border-radius:100% 100% 0 0}
+  .hero .badge{display:inline-block;background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.4);padding:4px 16px;border-radius:999px;font-size:13px;margin-bottom:18px}
+  .hero h1{font-size:clamp(26px,5vw,44px);font-weight:900;margin-bottom:14px}
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero p{color:#cbd5e1;max-width:560px;margin:0 auto 30px;font-size:16px}
+  .hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+  .btn{padding:12px 30px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s;border:none}
+  .btn-gold{background:var(--gold);color:#1e293b}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,158,11,.35)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ───── خدمات ───── */
+  section{padding:70px 5%}
+  .sec-title{text-align:center;margin-bottom:40px}
+  .sec-title h2{font-size:28px;color:var(--navy);font-weight:900}
+  .sec-title p{color:var(--muted);font-size:15px;margin-top:6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+  .card{background:#fff;border-radius:18px;padding:30px 24px;text-align:center;box-shadow:0 4px 18px rgba(15,23,42,.07);transition:.25s;border-bottom:3px solid transparent}
+  .card:hover{transform:translateY(-6px);border-bottom-color:var(--gold)}
+  .card .icon{font-size:42px;margin-bottom:12px}
+  .card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* ───── بخش کد ───── */
+  .code-wrap{max-width:640px;margin:0 auto}
+  .code-box{background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 8px 30px rgba(15,23,42,.1);text-align:center}
+  .code-box .icon{font-size:44px}
+  .code-box h2{color:var(--navy);font-size:22px;font-weight:900;margin:8px 0}
+  .code-box .desc{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .code-form{display:flex;gap:10px}
+  .code-form input{flex:1;padding:14px 16px;border:1.5px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:16px;text-align:center;letter-spacing:1px;outline:none;transition:.2s;background:#f8fafc;text-transform:uppercase}
+  .code-form input:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(14,116,144,.1)}
+  .code-form button{background:var(--teal);color:#fff;border:none;border-radius:12px;padding:14px 26px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  .code-form button:hover{background:var(--teal2)}
+  .code-form button:disabled{opacity:.6;cursor:wait}
+  .demo-hint{margin-top:18px;background:#f0fdfa;border:1px dashed #99f6e4;border-radius:12px;padding:10px 14px;font-size:13px;color:#0f766e}
+  .demo-hint b{direction:ltr;display:inline-block;letter-spacing:1px}
+  .error-msg{margin-top:16px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:12px;padding:12px;font-size:14px;display:none;animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ───── بلیط / واچر ───── */
+  #result{margin-top:26px;animation:fadeUp .5s}
+  .ticket{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(15,23,42,.12);overflow:hidden;max-width:640px;margin:0 auto;text-align:right}
+  .t-head{background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+  .t-head .title{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}
+  .t-head .agency{font-size:12px;color:#cbd5e1;margin-top:2px}
+  .badge-ok{background:#10b981;color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700}
+  .t-body{padding:22px}
+  .t-ref{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .t-ref b{direction:ltr;display:inline-block;color:var(--teal);letter-spacing:1px}
+  .t-route{display:flex;align-items:center;gap:12px;padding:6px 0 22px}
+  .t-route .city{text-align:center;flex-shrink:0}
+  .t-route .city .name{font-size:19px;font-weight:900;color:var(--navy)}
+  .t-route .city .code{font-size:12px;color:var(--muted)}
+  .t-route .line{flex:1;position:relative;border-top:2px dashed #cbd5e1;text-align:center}
+  .t-route .line span{position:absolute;top:-16px;right:50%;transform:translateX(50%);background:#fff;padding:0 10px;font-size:20px}
+  .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .t-item{background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:10px 6px;text-align:center}
+  .t-item .lbl{font-size:11px;color:var(--muted)}
+  .t-item .val{font-weight:800;color:var(--navy);font-size:14px;margin-top:2px}
+  .barcode{height:46px;margin-top:20px;border-radius:6px;background:repeating-linear-gradient(90deg,#0f172a 0 2px,transparent 2px 5px,#0f172a 5px 8px,transparent 8px 11px,#0f172a 11px 12px,transparent 12px 16px)}
+  .t-actions{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal2);transform:translateY(-2px)}
+
+  /* ───── مراحل ───── */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1000px;margin:0 auto}
+  .step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  .step .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .step h4{color:var(--navy);margin-bottom:6px;font-size:16px}
+  .step p{font-size:13px;color:var(--muted)}
+
+  /* ───── فوتر ───── */
+  footer{background:var(--navy);color:#cbd5e1;padding:50px 6% 30px}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;max-width:1000px;margin:0 auto 30px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:17px}
+  footer p{font-size:14px;margin-bottom:6px}
+  footer a{color:var(--gold);text-decoration:none}
+  .copy{border-top:1px solid var(--navy2);padding-top:18px;text-align:center;font-size:13px;color:#64748b}
+
+  /* ───── چاپ (دانلود PDF) ───── */
+  @media print{
+    body{background:#fff}
+    body *{visibility:hidden}
+    #ticketPrint, #ticketPrint *{visibility:visible}
+    #ticketPrint{position:absolute;top:0;right:0;left:0;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ منو ═══════════ -->
+<nav>
+  <div class="logo">✈️ آژانس <span>پارس کاشان</span></div>
+  <ul>
+    <li><a href="#home">خانه</a></li>
+    <li><a href="#services">خدمات</a></li>
+    <li><a href="#ticket">دریافت بلیط</a></li>
+    <li><a href="#contact">تماس با ما</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ هدر ═══════════ -->
+<header class="hero" id="home">
+  <div class="badge">✔ بیش از ۲۰ سال تجربه در خدمات سفر</div>
+  <h1>سفر شما از <em>پارس کاشان</em> آغاز می‌شود</h1>
+  <p>بلیط پروازهای داخلی و خارجی و رزرو هتل در سراسر جهان — سریع، مطمئن و با بهترین قیمت</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="#ticket">🎫 دریافت بلیط / واچر</a>
+    <!-- ✏️ شماره تماس خود را جایگزین کنید -->
+    <a class="btn btn-ghost" href="tel:+983144444444">📞 مشاوره و رزرو</a>
+  </div>
+</header>
+
+<!-- ═══════════ خدمات ═══════════ -->
+<section id="services">
+  <div class="sec-title">
+    <h2>خدمات ما</h2>
+    <p>تمام خدمات سفر شما زیر یک سقف</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">✈️</div>
+      <h3>بلیط پرواز</h3>
+      <p>صدور بلیط پروازهای داخلی و خارجی از همه شرکت‌های هواپیمایی با نرخ روز</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏨</div>
+      <h3>رزرو هتل</h3>
+      <p>رزرو آنلاین هتل در مقاصد داخلی و خارجی با تضمین بهترین قیمت</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>پشتیبانی سفر</h3>
+      <p>مشاوره تخصصی قبل و حین سفر همراه با پشتیبانی ۲۴ ساعته</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ دریافت بلیط با کد ═══════════ -->
+<section id="ticket" style="background:#fff">
+  <div class="sec-title">
+    <h2>🎫 دریافت بلیط یا واچر هتل</h2>
+    <p>کد رهگیری‌ای که هنگام خرید از آژانس دریافت کرده‌اید را وارد کنید</p>
+  </div>
+  <div class="code-wrap">
+    <div class="code-box">
+      <div class="icon">🔐</div>
+      <h2>ورود کد رهگیری</h2>
+      <p class="desc">پس از خرید، کد اختصاصی از طریق واتساپ یا پیامک برای شما ارسال می‌شود. کد را در کادر زیر وارد کنید.</p>
+      <div class="code-form">
+        <input type="text" id="codeInput" placeholder="مثال: PARS-1001" autocomplete="off">
+        <button id="searchBtn" onclick="searchCode()">جستجو</button>
+      </div>
+      <div class="error-msg" id="errorBox">❌ کد وارد شده پیدا نشد! لطفاً کد را دوباره بررسی کنید یا با پشتیبانی تماس بگیرید.</div>
+      <div class="demo-hint">🧪 کدهای نمونه برای تست: <b>PARS-1001</b> (بلیط پرواز) و <b>PARS-1002</b> (واچر هتل)</div>
+    </div>
+
+    <!-- نتیجه اینجا نمایش داده می‌شود -->
+    <div id="result"></div>
+  </div>
+</section>
+
+<!-- ═══════════ نحوه کار ═══════════ -->
+<section id="how">
+  <div class="sec-title">
+    <h2>چطور کار می‌کند؟</h2>
+    <p>تنها ۴ قدم تا سفر شما</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">۱</div><h4>خرید از آژانس</h4><p>بلیط یا هتل خود را به‌صورت حضوری یا تلفنی رزرو کنید</p></div>
+    <div class="step"><div class="num">۲</div><h4>دریافت کد</h4><p>کد رهگیری اختصاصی برای شما ارسال می‌شود</p></div>
+    <div class="step"><div class="num">۳</div><h4>ورود کد در سایت</h4><p>کد را در بخش «دریافت بلیط» وارد کنید</p></div>
+    <div class="step"><div class="num">۴</div><h4>دانلود سند</h4><p>بلیط یا واچر را مشاهده و به‌صورت PDF دانلود کنید</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ فوتر ═══════════ -->
+<footer id="contact">
+  <div class="foot-grid">
+    <div>
+      <h4>📍 آدرس</h4>
+      <!-- ✏️ آدرس خود را جایگزین کنید -->
+      <p>کاشان، خیابان اصلی، جنب ...</p>
+      <p>ساعت کاری: شنبه تا پنجشنبه ۹ تا ۲۱</p>
+    </div>
+    <div>
+      <h4>📞 تماس با ما</h4>
+      <!-- ✏️ شماره‌ها را جایگزین کنید -->
+      <p>تلفن: <a href="tel:+983144444444">۰۳۱-۴۴۴۴۴۴۴۴</a></p>
+      <p>موبایل / واتساپ: <a href="https://wa.me/98913XXXXXXX">۰۹۱۳-XXXXXXX</a></p>
+    </div>
+    <div>
+      <h4>🎫 خدمات</h4>
+      <p>بلیط پرواز داخلی و خارجی</p>
+      <p>رزرو هتل در سراسر جهان</p>
+      <p>مشاوره و برنامه‌ریزی سفر</p>
+    </div>
+  </div>
+  <div class="copy">© ۱۴۰۴ آژانس مسافرتی پارس کاشان — تمامی حقوق محفوظ است</div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════
+   دیتابیس نمونه کدها
+   ✏️ برای افزودن بلیط جدید، یک خط مثل دو خط زیر اضافه کنید
+   ═══════════════════════════════════════════════ */
+const bookings = {
+  "PARS1001": {
+    type: "flight",
+    ref: "PARS-1001",
+    passenger: "محمد رضایی",
+    airline: "هواپیمایی ترکیه (TK)",
+    flightNo: "TK-879",
+    from: "تهران", fromCode: "IKA — امام خمینی",
+    to: "استانبول", toCode: "IST — فرودگاه استانبول",
+    date: "۱۴۰۴/۰۲/۲۵ — پنجشنبه",
+    depart: "۰۴:۱۰", arrive: "۰۷:۲۵",
+    seat: "۱۴A", gate: "A7", baggage: "۳۰ کیلوگرم", cls: "اکونومی"
+  },
+  "PARS1002": {
+    type: "hotel",
+    ref: "PARS-1002",
+    guest: "سارا احمدی",
+    hotel: "هتل گراند یاووز استانبول ⭐⭐⭐⭐",
+    city: "استانبول، ترکیه",
+    checkin: "۱۴۰۴/۰۳/۰۱",
+    checkout: "۱۴۰۴/۰۳/۰۸",
+    nights: "۷ شب",
+    room: "اتاق دوتخته استاندارد + صبحانه",
+    people: "۲ نفر"
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+/* تبدیل ورودی به کلید استاندارد: حذف خط تیره و فاصله + حروف بزرگ */
+function normalize(s){ return s.replace(/[\s\-_/\\\.]/g,'').toUpperCase(); }
+
+function searchCode(){
+  const raw = $('codeInput').value;
+  const key = normalize(raw);
+  const err = $('errorBox');
+
+  if(!key){
+    err.textContent = '⚠️ لطفاً کد رهگیری را وارد کنید.';
+    err.style.display = 'block'; return;
+  }
+
+  const btn = $('searchBtn');
+  btn.disabled = true; btn.textContent = 'در حال جستجو...';
+  $('result').innerHTML = ''; err.style.display = 'none';
+
+  // شبیه‌سازی درخواست سرور
+  setTimeout(() => {
+    btn.disabled = false; btn.textContent = 'جستجو';
+    const data = bookings[key];
+    if(!data){
+      err.textContent = '❌ کد وارد شده پیدا نشد! لطفاً کد را دوباره بررسی کنید یا با پشتیبانی تماس بگیرید.';
+      err.style.display = 'block';
+      return;
+    }
+    $('result').innerHTML = data.type === 'flight' ? renderFlight(data) : renderHotel(data);
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 700);
+}
+
+// جستجو با دکمه Enter
+ $('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') searchCode(); });
+
+/* ───── قالب بلیط پرواز ───── */
+function renderFlight(d){
+  const item = (l,v) => `<div class="t-item"><div class="lbl">${l}</div><div class="val">${v}</div></div>`;
+  return `
+  <div class="ticket" id="ticketPrint">
+    <div class="t-head">
+      <div>
+        <div class="title">✈️ بلیط الکترونیک پرواز</div>
+        <div class="agency">آژانس مسافرتی پارس کاشان</div>
+      </div>
+      <span class="badge-ok">✔ تأیید شده</span>
+    </div>
+    <div class="t-body">
+      <div class="t-ref">نام مسافر: <b>${d.passenger}</b> &nbsp;|&nbsp; کد رهگیری: <b>${d.ref}</b></div>
+      <div class="t-route">
+        <div class="city"><div class="name">${d.from}</div><div class="code">${d.fromCode}</div></div>
+        <div class="line"><span>✈️</span></div>
+        <div class="city"><div class="name">${d.to}</div><div class="code">${d.toCode}</div></div>
+      </div>
+      <div class="t-grid">
+        ${item('تاریخ پرواز', d.date)}
+        ${item('ساعت پرواز', d.depart)}
+        ${item('ساعت رسیدن', d.arrive)}
+        ${item('شماره پرواز', d.flightNo)}
+        ${item('شرکت هواپیمایی', d.airline)}
+        ${item('صندلی', d.seat)}
+        ${item('گیت', d.gate)}
+        ${item('بار مجاز', d.baggage)}
+        ${item('کلاس پرواز', d.cls)}
+      </div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <div class="t-actions">
+    <button class="btn btn-teal" onclick="window.print()">⬇️ دانلود / چاپ PDF</button>
+    <button class="btn btn-ghost" style="color:#64748b;border-color:#e2e8f0" onclick="location.reload()">بستن</button>
+  </div>`;
+}
+
+/* ───── قالب واچر هتل ───── */
+function renderHotel(d){
+  const item = (l,v) => `<div class="t-item"><div class="lbl">${l}</div><div class="val">${v}</div></div>`;
+  return `
+  <div class="ticket" id="ticketPrint">
+    <div class="t-head">
+      <div>
+        <div class="title">🏨 واچر رزرو هتل</div>
+        <div class="agency">آژانس مسافرتی پارس کاشان</div>
+      </div>
+      <span class="badge-ok">✔ تأیید شده</span>
+    </div>
+    <div class="t-body">
+      <div class="t-ref">نام مهمان: <b>${d.guest}</b> &nbsp;|&nbsp; کد رهگیری: <b>${d.ref}</b></div>
+      <div class="t-route" style="padding-bottom:22px">
+        <div class="city"><div class="name">🏨 ${d.hotel}</div><div class="code">${d.city}</div></div>
+      </div>
+      <div class="t-grid">
+        ${item('تاریخ ورود', d.checkin)}
+        ${item('تاریخ خروج', d.checkout)}
+        ${item('مدت اقامت', d.nights)}
+        ${item('تعداد نفرات', d.people)}
+        ${item('نوع اتاق', d.room)}
+      </div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <div class="t-actions">
+    <button class="btn btn-teal" onclick="window.print()">⬇️ دانلود / چاپ PDF</button>
+    <button class="btn btn-ghost" style="color:#64748b;border-color:#e2e8f0" onclick="location.reload()">بستن</button>
+  </div>`;
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آژانس مسافرتی پارس کاشان | بلیط پرواز و رزرو هتل</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0f172a; --navy2:#1e293b;
+    --teal:#0e7490;  --teal2:#155e75;
+    --gold:#f59e0b;  --bg:#f1f5f9;
+    --text:#334155;  --muted:#64748b;
+  }
+  body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  html{scroll-behavior:smooth}
+
+  /* ───── منو ───── */
+  nav{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .logo{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .logo span{color:var(--gold)}
+  nav ul{display:flex;list-style:none;gap:26px}
+  nav a{color:#e2e8f0;text-decoration:none;font-size:15px;transition:.2s}
+  nav a:hover{color:var(--gold)}
+  @media(max-width:700px){nav ul{gap:14px} nav a{font-size:13px}}
+
+  /* ───── هدر ───── */
+  .hero{background:linear-gradient(135deg,var(--navy) 20%,var(--teal2));color:#fff;text-align:center;padding:90px 5% 110px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;bottom:-2px;right:0;left:0;height:60px;background:var(--bg);border-radius:100% 100% 0 0}
+  .hero .badge{display:inline-block;background:rgba(245,158,11,.15);color:var(--gold);border:1px solid rgba(245,158,11,.4);padding:4px 16px;border-radius:999px;font-size:13px;margin-bottom:18px}
+  .hero h1{font-size:clamp(26px,5vw,44px);font-weight:900;margin-bottom:14px}
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero p{color:#cbd5e1;max-width:560px;margin:0 auto 30px;font-size:16px}
+  .hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+  .btn{padding:12px 30px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s;border:none}
+  .btn-gold{background:var(--gold);color:#1e293b}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,158,11,.35)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ───── خدمات ───── */
+  section{padding:70px 5%}
+  .sec-title{text-align:center;margin-bottom:40px}
+  .sec-title h2{font-size:28px;color:var(--navy);font-weight:900}
+  .sec-title p{color:var(--muted);font-size:15px;margin-top:6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+  .card{background:#fff;border-radius:18px;padding:30px 24px;text-align:center;box-shadow:0 4px 18px rgba(15,23,42,.07);transition:.25s;border-bottom:3px solid transparent}
+  .card:hover{transform:translateY(-6px);border-bottom-color:var(--gold)}
+  .card .icon{font-size:42px;margin-bottom:12px}
+  .card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* ───── بخش کد ───── */
+  .code-wrap{max-width:640px;margin:0 auto}
+  .code-box{background:#fff;border-radius:20px;padding:34px 28px;box-shadow:0 8px 30px rgba(15,23,42,.1);text-align:center}
+  .code-box .icon{font-size:44px}
+  .code-box h2{color:var(--navy);font-size:22px;font-weight:900;margin:8px 0}
+  .code-box .desc{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .code-form{display:flex;gap:10px}
+  .code-form input{flex:1;padding:14px 16px;border:1.5px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:16px;text-align:center;letter-spacing:1px;outline:none;transition:.2s;background:#f8fafc;text-transform:uppercase}
+  .code-form input:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(14,116,144,.1)}
+  .code-form button{background:var(--teal);color:#fff;border:none;border-radius:12px;padding:14px 26px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+  .code-form button:hover{background:var(--teal2)}
+  .code-form button:disabled{opacity:.6;cursor:wait}
+  .demo-hint{margin-top:18px;background:#f0fdfa;border:1px dashed #99f6e4;border-radius:12px;padding:10px 14px;font-size:13px;color:#0f766e}
+  .demo-hint b{direction:ltr;display:inline-block;letter-spacing:1px}
+  .error-msg{margin-top:16px;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:12px;padding:12px;font-size:14px;display:none;animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ───── بلیط / واچر ───── */
+  #result{margin-top:26px;animation:fadeUp .5s}
+  .ticket{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(15,23,42,.12);overflow:hidden;max-width:640px;margin:0 auto;text-align:right}
+  .t-head{background:linear-gradient(135deg,var(--teal),var(--navy));color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+  .t-head .title{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px}
+  .t-head .agency{font-size:12px;color:#cbd5e1;margin-top:2px}
+  .badge-ok{background:#10b981;color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:700}
+  .t-body{padding:22px}
+  .t-ref{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .t-ref b{direction:ltr;display:inline-block;color:var(--teal);letter-spacing:1px}
+  .t-route{display:flex;align-items:center;gap:12px;padding:6px 0 22px}
+  .t-route .city{text-align:center;flex-shrink:0}
+  .t-route .city .name{font-size:19px;font-weight:900;color:var(--navy)}
+  .t-route .city .code{font-size:12px;color:var(--muted)}
+  .t-route .line{flex:1;position:relative;border-top:2px dashed #cbd5e1;text-align:center}
+  .t-route .line span{position:absolute;top:-16px;right:50%;transform:translateX(50%);background:#fff;padding:0 10px;font-size:20px}
+  .t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .t-item{background:#f8fafc;border:1px solid #eef2f7;border-radius:10px;padding:10px 6px;text-align:center}
+  .t-item .lbl{font-size:11px;color:var(--muted)}
+  .t-item .val{font-weight:800;color:var(--navy);font-size:14px;margin-top:2px}
+  .barcode{height:46px;margin-top:20px;border-radius:6px;background:repeating-linear-gradient(90deg,#0f172a 0 2px,transparent 2px 5px,#0f172a 5px 8px,transparent 8px 11px,#0f172a 11px 12px,transparent 12px 16px)}
+  .t-actions{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{background:var(--teal2);transform:translateY(-2px)}
+
+  /* ───── مراحل ───── */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1000px;margin:0 auto}
+  .step{background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  .step .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .step h4{color:var(--navy);margin-bottom:6px;font-size:16px}
+  .step p{font-size:13px;color:var(--muted)}
+
+  /* ───── فوتر ───── */
+  footer{background:var(--navy);color:#cbd5e1;padding:50px 6% 30px}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;max-width:1000px;margin:0 auto 30px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:17px}
+  footer p{font-size:14px;margin-bottom:6px}
+  footer a{color:var(--gold);text-decoration:none}
+  .copy{border-top:1px solid var(--navy2);padding-top:18px;text-align:center;font-size:13px;color:#64748b}
+
+  /* ───── چاپ (دانلود PDF) ───── */
+  @media print{
+    body{background:#fff}
+    body *{visibility:hidden}
+    #ticketPrint, #ticketPrint *{visibility:visible}
+    #ticketPrint{position:absolute;top:0;right:0;left:0;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ منو ═══════════ -->
+<nav>
+  <div class="logo">✈️ آژانس <span>پارس کاشان</span></div>
+  <ul>
+    <li><a href="#home">خانه</a></li>
+    <li><a href="#services">خدمات</a></li>
+    <li><a href="#ticket">دریافت بلیط</a></li>
+    <li><a href="#contact">تماس با ما</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ هدر ═══════════ -->
+<header class="hero" id="home">
+  <div class="badge">✔ بیش از ۲۰ سال تجربه در خدمات سفر</div>
+  <h1>سفر شما از <em>پارس کاشان</em> آغاز می‌شود</h1>
+  <p>بلیط پروازهای داخلی و خارجی و رزرو هتل در سراسر جهان — سریع، مطمئن و با بهترین قیمت</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="#ticket">🎫 دریافت بلیط / واچر</a>
+    <!-- ✏️ شماره تماس خود را جایگزین کنید -->
+    <a class="btn btn-ghost" href="tel:+983144444444">📞 مشاوره و رزرو</a>
+  </div>
+</header>
+
+<!-- ═══════════ خدمات ═══════════ -->
+<section id="services">
+  <div class="sec-title">
+    <h2>خدمات ما</h2>
+    <p>تمام خدمات سفر شما زیر یک سقف</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">✈️</div>
+      <h3>بلیط پرواز</h3>
+      <p>صدور بلیط پروازهای داخلی و خارجی از همه شرکت‌های هواپیمایی با نرخ روز</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏨</div>
+      <h3>رزرو هتل</h3>
+      <p>رزرو آنلاین هتل در مقاصد داخلی و خارجی با تضمین بهترین قیمت</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>پشتیبانی سفر</h3>
+      <p>مشاوره تخصصی قبل و حین سفر همراه با پشتیبانی ۲۴ ساعته</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ دریافت بلیط با کد ═══════════ -->
+<section id="ticket" style="background:#fff">
+  <div class="sec-title">
+    <h2>🎫 دریافت بلیط یا واچر هتل</h2>
+    <p>کد رهگیری‌ای که هنگام خرید از آژانس دریافت کرده‌اید را وارد کنید</p>
+  </div>
+  <div class="code-wrap">
+    <div class="code-box">
+      <div class="icon">🔐</div>
+      <h2>ورود کد رهگیری</h2>
+      <p class="desc">پس از خرید، کد اختصاصی از طریق واتساپ یا پیامک برای شما ارسال می‌شود. کد را در کادر زیر وارد کنید.</p>
+      <div class="code-form">
+        <input type="text" id="codeInput" placeholder="مثال: PARS-1001" autocomplete="off">
+        <button id="searchBtn" onclick="searchCode()">جستجو</button>
+      </div>
+      <div class="error-msg" id="errorBox">❌ کد وارد شده پیدا نشد! لطفاً کد را دوباره بررسی کنید یا با پشتیبانی تماس بگیرید.</div>
+      <div class="demo-hint">🧪 کدهای نمونه برای تست: <b>PARS-1001</b> (بلیط پرواز) و <b>PARS-1002</b> (واچر هتل)</div>
+    </div>
+
+    <!-- نتیجه اینجا نمایش داده می‌شود -->
+    <div id="result"></div>
+  </div>
+</section>
+
+<!-- ═══════════ نحوه کار ═══════════ -->
+<section id="how">
+  <div class="sec-title">
+    <h2>چطور کار می‌کند؟</h2>
+    <p>تنها ۴ قدم تا سفر شما</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">۱</div><h4>خرید از آژانس</h4><p>بلیط یا هتل خود را به‌صورت حضوری یا تلفنی رزرو کنید</p></div>
+    <div class="step"><div class="num">۲</div><h4>دریافت کد</h4><p>کد رهگیری اختصاصی برای شما ارسال می‌شود</p></div>
+    <div class="step"><div class="num">۳</div><h4>ورود کد در سایت</h4><p>کد را در بخش «دریافت بلیط» وارد کنید</p></div>
+    <div class="step"><div class="num">۴</div><h4>دانلود سند</h4><p>بلیط یا واچر را مشاهده و به‌صورت PDF دانلود کنید</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ فوتر ═══════════ -->
+<footer id="contact">
+  <div class="foot-grid">
+    <div>
+      <h4>📍 آدرس</h4>
+      <!-- ✏️ آدرس خود را جایگزین کنید -->
+      <p>کاشان، خیابان اصلی، جنب ...</p>
+      <p>ساعت کاری: شنبه تا پنجشنبه ۹ تا ۲۱</p>
+    </div>
+    <div>
+      <h4>📞 تماس با ما</h4>
+      <!-- ✏️ شماره‌ها را جایگزین کنید -->
+      <p>تلفن: <a href="tel:+983144444444">۰۳۱-۴۴۴۴۴۴۴۴</a></p>
+      <p>موبایل / واتساپ: <a href="https://wa.me/98913XXXXXXX">۰۹۱۳-XXXXXXX</a></p>
+    </div>
+    <div>
+      <h4>🎫 خدمات</h4>
+      <p>بلیط پرواز داخلی و خارجی</p>
+      <p>رزرو هتل در سراسر جهان</p>
+      <p>مشاوره و برنامه‌ریزی سفر</p>
+    </div>
+  </div>
+  <div class="copy">© ۱۴۰۴ آژانس مسافرتی پارس کاشان — تمامی حقوق محفوظ است</div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════
+   دیتابیس نمونه کدها
+   ✏️ برای افزودن بلیط جدید، یک خط مثل دو خط زیر اضافه کنید
+   ═══════════════════════════════════════════════ */
+const bookings = {
+  "PARS1001": {
+    type: "flight",
+    ref: "PARS-1001",
+    passenger: "محمد رضایی",
+    airline: "هواپیمایی ترکیه (TK)",
+    flightNo: "TK-879",
+    from: "تهران", fromCode: "IKA — امام خمینی",
+    to: "استانبول", toCode: "IST — فرودگاه استانبول",
+    date: "۱۴۰۴/۰۲/۲۵ — پنجشنبه",
+    depart: "۰۴:۱۰", arrive: "۰۷:۲۵",
+    seat: "۱۴A", gate: "A7", baggage: "۳۰ کیلوگرم", cls: "اکونومی"
+  },
+  "PARS1002": {
+    type: "hotel",
+    ref: "PARS-1002",
+    guest: "سارا احمدی",
+    hotel: "هتل گراند یاووز استانبول ⭐⭐⭐⭐",
+    city: "استانبول، ترکیه",
+    checkin: "۱۴۰۴/۰۳/۰۱",
+    checkout: "۱۴۰۴/۰۳/۰۸",
+    nights: "۷ شب",
+    room: "اتاق دوتخته استاندارد + صبحانه",
+    people: "۲ نفر"
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+/* تبدیل ورودی به کلید استاندارد: حذف خط تیره و فاصله + حروف بزرگ */
+function normalize(s){ return s.replace(/[\s\-_/\\\.]/g,'').toUpperCase(); }
+
+function searchCode(){
+  const raw = $('codeInput').value;
+  const key = normalize(raw);
+  const err = $('errorBox');
+
+  if(!key){
+    err.textContent = '⚠️ لطفاً کد رهگیری را وارد کنید.';
+    err.style.display = 'block'; return;
+  }
+
+  const btn = $('searchBtn');
+  btn.disabled = true; btn.textContent = 'در حال جستجو...';
+  $('result').innerHTML = ''; err.style.display = 'none';
+
+  // شبیه‌سازی درخواست سرور
+  setTimeout(() => {
+    btn.disabled = false; btn.textContent = 'جستجو';
+    const data = bookings[key];
+    if(!data){
+      err.textContent = '❌ کد وارد شده پیدا نشد! لطفاً کد را دوباره بررسی کنید یا با پشتیبانی تماس بگیرید.';
+      err.style.display = 'block';
+      return;
+    }
+    $('result').innerHTML = data.type === 'flight' ? renderFlight(data) : renderHotel(data);
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 700);
+}
+
+// جستجو با دکمه Enter
+ $('codeInput').addEventListener('keydown', e => { if(e.key === 'Enter') searchCode(); });
+
+/* ───── قالب بلیط پرواز ───── */
+function renderFlight(d){
+  const item = (l,v) => `<div class="t-item"><div class="lbl">${l}</div><div class="val">${v}</div></div>`;
+  return `
+  <div class="ticket" id="ticketPrint">
+    <div class="t-head">
+      <div>
+        <div class="title">✈️ بلیط الکترونیک پرواز</div>
+        <div class="agency">آژانس مسافرتی پارس کاشان</div>
+      </div>
+      <span class="badge-ok">✔ تأیید شده</span>
+    </div>
+    <div class="t-body">
+      <div class="t-ref">نام مسافر: <b>${d.passenger}</b> &nbsp;|&nbsp; کد رهگیری: <b>${d.ref}</b></div>
+      <div class="t-route">
+        <div class="city"><div class="name">${d.from}</div><div class="code">${d.fromCode}</div></div>
+        <div class="line"><span>✈️</span></div>
+        <div class="city"><div class="name">${d.to}</div><div class="code">${d.toCode}</div></div>
+      </div>
+      <div class="t-grid">
+        ${item('تاریخ پرواز', d.date)}
+        ${item('ساعت پرواز', d.depart)}
+        ${item('ساعت رسیدن', d.arrive)}
+        ${item('شماره پرواز', d.flightNo)}
+        ${item('شرکت هواپیمایی', d.airline)}
+        ${item('صندلی', d.seat)}
+        ${item('گیت', d.gate)}
+        ${item('بار مجاز', d.baggage)}
+        ${item('کلاس پرواز', d.cls)}
+      </div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <div class="t-actions">
+    <button class="btn btn-teal" onclick="window.print()">⬇️ دانلود / چاپ PDF</button>
+    <button class="btn btn-ghost" style="color:#64748b;border-color:#e2e8f0" onclick="location.reload()">بستن</button>
+  </div>`;
+}
+
+/* ───── قالب واچر هتل ───── */
+function renderHotel(d){
+  const item = (l,v) => `<div class="t-item"><div class="lbl">${l}</div><div class="val">${v}</div></div>`;
+  return `
+  <div class="ticket" id="ticketPrint">
+    <div class="t-head">
+      <div>
+        <div class="title">🏨 واچر رزرو هتل</div>
+        <div class="agency">آژانس مسافرتی پارس کاشان</div>
+      </div>
+      <span class="badge-ok">✔ تأیید شده</span>
+    </div>
+    <div class="t-body">
+      <div class="t-ref">نام مهمان: <b>${d.guest}</b> &nbsp;|&nbsp; کد رهگیری: <b>${d.ref}</b></div>
+      <div class="t-route" style="padding-bottom:22px">
+        <div class="city"><div class="name">🏨 ${d.hotel}</div><div class="code">${d.city}</div></div>
+      </div>
+      <div class="t-grid">
+        ${item('تاریخ ورود', d.checkin)}
+        ${item('تاریخ خروج', d.checkout)}
+        ${item('مدت اقامت', d.nights)}
+        ${item('تعداد نفرات', d.people)}
+        ${item('نوع اتاق', d.room)}
+      </div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <div class="t-actions">
+    <button class="btn btn-teal" onclick="window.print()">⬇️ دانلود / چاپ PDF</button>
+    <button class="btn btn-ghost" style="color:#64748b;border-color:#e2e8f0" onclick="location.reload()">بستن</button>
+  </div>`;
+}
+</script>
+</body>
+</html>
